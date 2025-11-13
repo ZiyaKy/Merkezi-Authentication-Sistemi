@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  auth-postgres:
+    image: postgres:15
+    container_name: auth-postgres
+    environment:
+      POSTGRES_DB: authdb
+      POSTGRES_USER: authuser
+      POSTGRES_PASSWORD: authpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  auth-redis:
+    image: redis:7
+    container_name: auth-redis
+    ports:
+      - "6379:6379" 
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
